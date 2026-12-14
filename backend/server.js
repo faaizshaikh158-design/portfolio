@@ -12,12 +12,29 @@ const PORT = process.env.PORT || 5000;
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
+let isConnected = false;
+async function connectDB() {
+  if (isConnected || mongoose.connection.readyState === 1) {
+    isConnected = true;
+    return;
+  }
+  await mongoose.connect(process.env.MONGO_URI);
+  isConnected = true;
+  console.log('MongoDB Connected!');
+}
+
 app.get('/', (req, res) => {
   res.send('Portfolio Backend is running!');
 });
 
+app.get('/api', (req, res) => {
+  res.send('Portfolio Backend API is running!');
+});
+
 app.post('/api/contact', async (req, res) => {
   try {
+    await connectDB();
+
     const { name, email, message } = req.body;
 
     if (!name || !email || !message) {
@@ -58,10 +75,12 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB Connected!');
-    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
-  })
-  .catch((err) => console.error('MongoDB Connection Error:', err));
+if (!process.env.VERCEL) {
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+    })
+    .catch((err) => console.error('MongoDB Connection Error:', err));
+}
+
+export default app;
