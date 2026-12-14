@@ -24,7 +24,7 @@ const MODEL_URLS = [
   '/model/message-in-a-bottle.glb',
 ]
 const mobileOnLoad = typeof window !== 'undefined' && window.matchMedia(MOBILE_VIEWPORT_QUERY).matches
-;(mobileOnLoad ? MODEL_URLS.slice(0, 1) : MODEL_URLS).forEach((url) => useGLTF.preload(url))
+  ; (mobileOnLoad ? MODEL_URLS.slice(0, 1) : MODEL_URLS).forEach((url) => useGLTF.preload(url))
 
 // ---- Yahan apna content likho ----
 const NAME = 'Muhammad Faaiz'
@@ -58,7 +58,7 @@ const ABOUT = [
   'From developing dynamic web applications to crafting responsive websites and exploring AI-powered solutions, I enjoy building things that solve problems, create value, and make an impact.',
   "I believe great development goes beyond writing code. It's about turning possibilities into experiences.",
 ]
-const SKILLS = ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel',  'React', 'TypeScript', 'Three.js', 'Node.js', 'Blender', 'Git', 'GitHub']
+const SKILLS = ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'React', 'TypeScript', 'Three.js', 'Node.js', 'Blender', 'Git', 'GitHub']
 const EXPERIENCE = [
   { role: 'Employee', place: 'Proximus Virtual Agency', when: '2025 - 2026', desc: 'web development.' }
 ]
@@ -897,11 +897,11 @@ function ContactForm() {
     setStatus('Sending...')
 
     try {
-      const res = await fetch('http://localhost:5000/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),
-      })
+      });
 
       const data = await res.json()
 
@@ -920,7 +920,7 @@ function ContactForm() {
         setStatus(data.error || data.message || 'Failed to send message.')
       }
     } catch {
-      setStatus('Backend server se connect nahi ho saka.')
+      setStatus('Backend server is not responding.')
     } finally {
       setSubmitting(false)
     }
@@ -1519,26 +1519,26 @@ export default function App() {
     <>
       {/* orca ki 3D parat: poore page par chipki hui, mouse ke liye khuli */}
       {orcaOn && (
-      <div className="world">
-        <SceneBoundary>
-          <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 6], fov: 45 }}>
-            <DepthLighting />
-            <Orca />
-            {!mobileViewport && (
-              <>
-                <Ball />
-                <SectionModel id="skills-model" section="skills" src="/model/gem.glb" phase={0.4} />
-                <SectionModel id="experience-model" section="experience" src="/model/submarine.glb" phase={1.8} />
-                <SectionModel id="education-model" section="education" src="/model/book.glb" phase={3.1} />
-                <SectionModel id="contact-model" section="contact" src="/model/message-in-a-bottle.glb" phase={4.6} />
-              </>
-            )}
-            <Bubbles />
-            <HeroSparkles />
-            <MarineSnow />
-          </Canvas>
-        </SceneBoundary>
-      </div>
+        <div className="world">
+          <SceneBoundary>
+            <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 6], fov: 45 }}>
+              <DepthLighting />
+              <Orca />
+              {!mobileViewport && (
+                <>
+                  <Ball />
+                  <SectionModel id="skills-model" section="skills" src="/model/gem.glb" phase={0.4} />
+                  <SectionModel id="experience-model" section="experience" src="/model/submarine.glb" phase={1.8} />
+                  <SectionModel id="education-model" section="education" src="/model/book.glb" phase={3.1} />
+                  <SectionModel id="contact-model" section="contact" src="/model/message-in-a-bottle.glb" phase={4.6} />
+                </>
+              )}
+              <Bubbles />
+              <HeroSparkles />
+              <MarineSnow />
+            </Canvas>
+          </SceneBoundary>
+        </div>
       )}
 
       {!ready && <Loader onDone={finishLoading} />}
